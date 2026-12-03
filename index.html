@@ -151,11 +151,9 @@
 
         .kpi-grid {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 15px;
         }
-
 
         .kpi-card {
             background: #fff;
@@ -340,6 +338,17 @@
             margin-bottom: 20px;
         }
 
+        .info-banner {
+            display: none;
+            background-color: #eefbf3;
+            border: 1px solid #a3e4be;
+            color: #145a32;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
         #networkContainer {
             width: 100%;
             height: 500px;
@@ -452,6 +461,7 @@
             display: flex;
             gap: 10px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .file-upload-wrapper {
@@ -469,123 +479,7 @@
             cursor: pointer;
         }
 
-        /* Printable PDF Export Optimization Rules */
-        .pdf-export-mode {
-            width: 100% !important;
-            max-width: 750px !important;
-            min-width: 750px !important;
-            margin: 0 auto !important;
-            padding: 10px !important;
-            background: #ffffff !important;
-            box-sizing: border-box !important;
-            overflow: hidden !important;
-        }
-
-        .pdf-export-mode .charts-grid,
-        .pdf-export-mode .diag-grid {
-            display: block !important;
-            width: 100% !important;
-        }
-
-        .pdf-export-mode .card {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin-bottom: 15px !important;
-            padding: 12px !important;
-            box-sizing: border-box !important;
-            page-break-inside: avoid;
-        }
-
-        .pdf-export-mode .chart-box {
-            width: 100% !important;
-            height: 200px !important;
-            position: relative !important;
-        }
-
-        .pdf-export-mode canvas {
-            width: 100% !important;
-            max-width: 100% !important;
-            height: 200px !important;
-        }
-
-        .pdf-export-mode table.data-table {
-            width: 100% !important;
-            table-layout: fixed !important;
-            font-size: 10px !important;
-        }
-
-        .pdf-export-mode table.data-table th,
-        .pdf-export-mode table.data-table td {
-            padding: 4px 2px !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-        }
-
-        /* Printable PDF Export Container Overrides */
-        body>#pdfExportContainer.pdf-standalone-export {
-            position: absolute !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 720px !important;
-            max-width: 720px !important;
-            min-width: 720px !important;
-            z-index: 999999 !important;
-            background: #ffffff !important;
-            padding: 10px !important;
-            margin: 0 !important;
-            box-sizing: border-box !important;
-        }
-
-        .pdf-standalone-export .charts-grid,
-        .pdf-standalone-export .diag-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 12px !important;
-            width: 100% !important;
-        }
-
-        .pdf-standalone-export .card {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin-bottom: 12px !important;
-            padding: 10px !important;
-            box-sizing: border-box !important;
-            background: #ffffff !important;
-            border: 1px solid #e2e8f0 !important;
-        }
-
-        .pdf-standalone-export .chart-box {
-            width: 100% !important;
-            height: 200px !important;
-            position: relative !important;
-        }
-
-        .pdf-standalone-export canvas {
-            width: 100% !important;
-            max-width: 100% !important;
-            height: 200px !important;
-        }
-
-        .pdf-standalone-export table.data-table {
-            width: 100% !important;
-            table-layout: fixed !important;
-            font-size: 9px !important;
-        }
-
-        .pdf-standalone-export table.data-table th,
-        .pdf-standalone-export table.data-table td {
-            padding: 3px 2px !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-        }
-
-        /* ===============================
-   RESPONSIVE DESIGN
-   =============================== */
-
-        /* Tablets */
         @media (max-width: 1200px) {
-
             .kpi-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
@@ -605,37 +499,27 @@
             .main-content {
                 padding: 20px;
             }
-
         }
 
-
-        /* Mobile devices */
         @media (max-width: 768px) {
-
-
             body {
                 overflow-x: hidden;
             }
-
 
             .app-layout {
                 flex-direction: column;
             }
 
-
-            /* Sidebar becomes top navigation */
             .sidebar {
                 width: 100%;
                 height: auto;
                 position: relative;
             }
 
-
             .brand {
                 text-align: center;
                 padding: 15px;
             }
-
 
             .nav-menu {
                 display: flex;
@@ -644,7 +528,6 @@
                 padding: 5px;
                 gap: 0;
             }
-
 
             .nav-item {
                 min-width: 140px;
@@ -655,12 +538,10 @@
                 border-bottom: 3px solid transparent;
             }
 
-
             .nav-item.active {
                 border-left: none;
                 border-bottom: 3px solid var(--accent-gold);
             }
-
 
             .main-content {
                 width: 100%;
@@ -668,145 +549,41 @@
                 padding: 15px;
             }
 
-
             .page-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 15px;
             }
 
-
-            .page-header h1 {
-                font-size: 20px;
-            }
-
-
             .header-actions {
                 width: 100%;
                 flex-direction: column;
             }
-
 
             .header-actions button,
             .file-upload-wrapper {
                 width: 100%;
             }
 
-
-
-            /* KPI Cards */
-
             .kpi-grid {
                 grid-template-columns: 1fr;
             }
-
-
-            .kpi-card h3 {
-                font-size: 16px;
-            }
-
-
-
-            /* Inputs */
 
             .filter-grid {
                 grid-template-columns: 1fr;
             }
 
-
-            .input-group input,
-            .input-group select {
-                width: 100%;
-            }
-
-
-
-            /* Cards */
-
-            .card {
-                padding: 15px;
-            }
-
-
             .charts-grid {
                 grid-template-columns: 1fr;
             }
-
-
-
-            /* Network */
 
             #networkContainer {
                 height: 350px;
             }
 
-
-
-            /* Tables */
-
-            .card {
-                overflow-x: auto;
-            }
-
-
             .data-table {
                 min-width: 900px;
             }
-
-
-            table {
-                font-size: 11px;
-            }
-
-
-
-            /* Charts */
-
-            .chart-box {
-                height: 250px;
-            }
-
-
-        }
-
-
-
-        /* Small phones */
-
-        @media(max-width:480px) {
-
-
-            .brand h2 {
-                font-size: 17px;
-            }
-
-
-            .nav-item {
-                min-width: 120px;
-                font-size: 11px;
-            }
-
-
-            .page-header h1 {
-                font-size: 18px;
-            }
-
-
-            .btn-gold,
-            .btn-secondary {
-                width: 100%;
-            }
-
-
-            .chart-box {
-                height: 220px;
-            }
-
-
-            #networkContainer {
-                height: 280px;
-            }
-
         }
 
         .table-scroll {
@@ -850,15 +627,21 @@
                 <ul id="validationList"></ul>
             </div>
 
+            <div id="mergeStatusBanner" class="info-banner"></div>
+
             <section id="dashboardView" class="view-section active">
                 <div class="page-header">
                     <h1>Executive Dashboard & System Health</h1>
                     <div class="header-actions">
                         <div class="file-upload-wrapper">
-                            <button class="btn-secondary">📁 Import Configuration File</button>
-                            <input type="file" id="importFileInput" accept=".json" onchange="handleFileUpload(event)">
+                            <button class="btn-secondary">📁 Import / Merge Files (Select 1 or All 3)</button>
+                            <input type="file" id="importFileInput" accept=".json,.csv,.m,.txt" multiple
+                                onchange="handleFileUpload(event)">
                         </div>
-                        <button class="btn-gold" onclick="runCalculation()">⚡ Run Load Flow Analysis</button>
+                        <button class="btn-secondary" onclick="resetImportedDataset()"
+                            title="Clear merged files and reset to default">🗑 Reset Data</button>
+                        <button class="btn-gold" id="btnRunLoadFlow" onclick="runCalculation()">⚡ Run Load Flow
+                            Analysis</button>
                     </div>
                 </div>
 
@@ -894,7 +677,7 @@
                         <div class="input-group" style="margin-bottom: 12px;"><label>Base MVA</label><input
                                 type="number" value="100" id="baseMva"></div>
                         <div class="input-group" style="margin-bottom: 12px;"><label>Max Iterations</label><input
-                                type="number" value="20" id="maxIter"></div>
+                                type="number" value="50" id="maxIter"></div>
                         <div class="input-group"><label>Tolerance</label><input type="text" value="0.001"
                                 id="tolerance"></div>
                     </div>
@@ -1261,9 +1044,19 @@
     </div>
 
     <script>
-        const API_BASE_URL = "";
+        // Points directly to your Python Flask server
+        const API_BASE_URL = "http://127.0.0.1:5000";
 
         let charts = {}, networkInstance = null, lastCalculationData = null;
+
+        // Shared merged dataset across multiple file uploads
+        let mergedSystemState = {
+            hasImported: false,
+            loadedFiles: [],
+            baseMva: 100,
+            busMap: new Map(),
+            lineMap: new Map()
+        };
 
         function switchView(viewId, element) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -1296,88 +1089,454 @@
             renumberSerialNumbers();
         }
 
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+        function normalizeBusType(rawType) {
+            if (!rawType) return 'pq';
+            const val = String(rawType).trim().toLowerCase();
+            if (val.includes('slack') || val === 'swing') return 'slack';
+            if (val.includes('pv') || val === 'gen') return 'pv';
+            return 'pq';
+        }
 
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if (data.buses && Array.isArray(data.buses)) {
-                        populateBusTable(data.buses);
-                    }
-                    if (data.lines && Array.isArray(data.lines)) {
-                        populateLineTable(data.lines);
-                    }
-                    if (data.baseMva) document.getElementById("baseMva").value = data.baseMva;
-                    if (data.maxIter) document.getElementById("maxIter").value = data.maxIter;
-                    if (data.tolerance) document.getElementById("tolerance").value = data.tolerance;
+        function extractMatlabMatrix(text, varName) {
+            const escaped = varName.replace('.', '\\.');
+            const regex = new RegExp(escaped + '\\s*=\\s*\\[([\\s\\S]*?)\\];', 'i');
+            const match = text.match(regex);
+            if (!match) return null;
 
-                    syncKPIS();
-                    alert("System configuration successfully imported from file!");
-                } catch (err) {
-                    alert("Failed to parse JSON configuration file: " + err.message);
+            return match[1]
+                .split(/\r?\n/)
+                .map(line => line.split('%')[0].trim())
+                .filter(Boolean)
+                .map(line => line.replace(/;$/, '').trim().split(/[\s,]+/).map(Number))
+                .filter(row => row.length >= 2 && !isNaN(row[0]));
+        }
+
+        function parseMatpowerFormat(text) {
+            const baseMatch = text.match(/mpc\.baseMVA\s*=\s*([\d.]+)/i);
+            const baseMva = baseMatch ? parseFloat(baseMatch[1]) : 100;
+
+            const busMat = extractMatlabMatrix(text, 'mpc.bus') || [];
+            const genMat = extractMatlabMatrix(text, 'mpc.gen') || [];
+            const branchMat = extractMatlabMatrix(text, 'mpc.branch') || [];
+
+            const genMap = {};
+            genMat.forEach(g => {
+                const bId = parseInt(g[0]);
+                const status = g[7] !== undefined ? g[7] : 1;
+                if (status > 0) {
+                    if (!genMap[bId]) genMap[bId] = { pg: 0, qg: 0 };
+                    genMap[bId].pg += g[1] || 0;
+                    genMap[bId].qg += g[2] || 0;
                 }
+            });
+
+            const typeMap = { 1: 'pq', 2: 'pv', 3: 'slack' };
+            const buses = busMat.map(b => {
+                const id = parseInt(b[0]);
+                const gen = genMap[id] || { pg: 0, qg: 0 };
+                return {
+                    id: id,
+                    type: typeMap[parseInt(b[1])] || 'pq',
+                    pl: b[2] || 0,
+                    ql: b[3] || 0,
+                    v: b[7] !== undefined ? b[7] : 1.0,
+                    ang: b[8] !== undefined ? b[8] : 0.0,
+                    vmax: b[11] !== undefined ? b[11] : 1.06,
+                    vmin: b[12] !== undefined ? b[12] : 0.94,
+                    pg: Number(gen.pg.toFixed(4)),
+                    qg: Number(gen.qg.toFixed(4))
+                };
+            });
+
+            const lines = branchMat
+                .filter(br => br[10] === undefined || br[10] > 0)
+                .map(br => ({
+                    from: parseInt(br[0]),
+                    to: parseInt(br[1]),
+                    r: br[2] || 0,
+                    x: br[3] || 0.0001,
+                    b: br[4] ? Number((br[4] / 2).toFixed(6)) : 0,
+                    rate_a: (br[5] && br[5] > 0) ? br[5] : 250
+                }));
+
+            return { baseMva, buses, lines };
+        }
+
+        function parseYbusMatlabFormat(text) {
+            const baseMatch = text.match(/Base\s*MVA\s*=\s*([\d.]+)/i);
+            const baseMva = baseMatch ? parseFloat(baseMatch[1]) : 100;
+
+            const busMat = extractMatlabMatrix(text, 'busdata') || [];
+            const lineMat = extractMatlabMatrix(text, 'linedata') || [];
+
+            const typeMap = { 1: 'slack', 2: 'pq', 3: 'pv' };
+            const buses = busMat.map(b => {
+                const pMW = (b[1] || 0) * baseMva;
+                const qMVAR = (b[2] || 0) * baseMva;
+                const deg = ((b[4] || 0) * 180) / Math.PI;
+                return {
+                    id: parseInt(b[0]),
+                    type: typeMap[parseInt(b[5])] || 'pq',
+                    v: b[3] !== undefined ? b[3] : 1.0,
+                    ang: Number(deg.toFixed(4)),
+                    vmin: 0.94,
+                    vmax: 1.06,
+                    pg: pMW > 0 ? Number(pMW.toFixed(4)) : 0,
+                    qg: qMVAR > 0 ? Number(qMVAR.toFixed(4)) : 0,
+                    pl: pMW < 0 ? Number(Math.abs(pMW).toFixed(4)) : 0,
+                    ql: qMVAR < 0 ? Number(Math.abs(qMVAR).toFixed(4)) : 0
+                };
+            });
+
+            const lines = lineMat.map(l => ({
+                from: parseInt(l[0]),
+                to: parseInt(l[1]),
+                r: l[2] || 0,
+                x: l[3] || 0.0001,
+                b: l[4] || 0,
+                rate_a: 250
+            }));
+
+            return { baseMva, buses, lines };
+        }
+
+        function parseIEEEPlainTextFormat(text) {
+            const baseMatch = text.match(/Base\s*MVA\s*=\s*([\d.]+)/i);
+            const baseMva = baseMatch ? parseFloat(baseMatch[1]) : 100;
+
+            const rawLines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let section = null;
+            const buses = [], lines = [];
+            const typeMap = { 1: 'slack', 2: 'pq', 3: 'pv' };
+
+            for (const line of rawLines) {
+                const upper = line.toUpperCase();
+                if (upper.startsWith('BUS DATA')) { section = 'bus'; continue; }
+                if (upper.startsWith('LINE DATA')) { section = 'line'; continue; }
+                if (upper.startsWith('SHUNT') || upper.startsWith('TRANSFORMER')) { section = null; continue; }
+
+                const parts = line.split(/\s+/);
+                if (isNaN(Number(parts[0]))) continue;
+
+                if (section === 'bus' && parts.length >= 6) {
+                    const pMW = parseFloat(parts[1]) * baseMva;
+                    const qMVAR = parseFloat(parts[2]) * baseMva;
+                    const deg = (parseFloat(parts[4]) * 180) / Math.PI;
+                    buses.push({
+                        id: parseInt(parts[0]),
+                        type: typeMap[parseInt(parts[5])] || 'pq',
+                        v: parseFloat(parts[3]),
+                        ang: Number(deg.toFixed(4)),
+                        vmin: 0.94,
+                        vmax: 1.06,
+                        pg: pMW > 0 ? Number(pMW.toFixed(4)) : 0,
+                        qg: qMVAR > 0 ? Number(qMVAR.toFixed(4)) : 0,
+                        pl: pMW < 0 ? Number(Math.abs(pMW).toFixed(4)) : 0,
+                        ql: qMVAR < 0 ? Number(Math.abs(qMVAR).toFixed(4)) : 0
+                    });
+                } else if (section === 'line' && parts.length >= 4) {
+                    lines.push({
+                        from: parseInt(parts[0]),
+                        to: parseInt(parts[1]),
+                        r: parseFloat(parts[2]),
+                        x: parseFloat(parts[3]),
+                        b: parts[4] ? parseFloat(parts[4]) : 0,
+                        rate_a: 250
+                    });
+                }
+            }
+
+            return { baseMva, buses, lines };
+        }
+
+        function parseCSVConfiguration(csvText) {
+            const rawLines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (rawLines.length < 2) throw new Error("CSV file is empty or missing data rows.");
+
+            const headers = rawLines[0].split(',').map(h => h.trim().toLowerCase());
+            const buses = [], lines = [];
+            let section = null;
+
+            for (let i = 0; i < rawLines.length; i++) {
+                const cols = rawLines[i].split(',').map(c => c.trim());
+                const firstCol = cols[0].toLowerCase();
+
+                if (firstCol === 'bus_id' || (cols.includes('type') && (cols.includes('v') || cols.includes('voltage')))) {
+                    section = 'bus';
+                    headers.splice(0, headers.length, ...cols.map(c => c.toLowerCase()));
+                    continue;
+                }
+                if (firstCol === 'from' || firstCol === 'from_bus') {
+                    section = 'line';
+                    headers.splice(0, headers.length, ...cols.map(c => c.toLowerCase()));
+                    continue;
+                }
+                if (i === 0 && !section) {
+                    section = headers.includes('from') || headers.includes('from_bus') ? 'line' : 'bus';
+                    continue;
+                }
+
+                const rowObj = {};
+                headers.forEach((h, idx) => { rowObj[h] = cols[idx]; });
+
+                const recordType = (rowObj.record_type || rowObj.section || section || '').toLowerCase();
+                if (recordType === 'line' || rowObj.from !== undefined || rowObj.from_bus !== undefined) {
+                    lines.push(rowObj);
+                } else if (rowObj.id !== undefined || rowObj.bus_id !== undefined) {
+                    buses.push(rowObj);
+                }
+            }
+            return { buses, lines };
+        }
+
+        function parseSingleFileContent(fileName, content) {
+            const fname = fileName.toLowerCase();
+            let parsed;
+
+            if (content.includes('mpc.bus') || content.includes('mpc.branch') || content.includes('mpc.gen')) {
+                parsed = parseMatpowerFormat(content);
+            } else if (content.includes('busdata') || content.includes('linedata')) {
+                parsed = parseYbusMatlabFormat(content);
+            } else if (content.toUpperCase().includes('BUS DATA') || content.toUpperCase().includes('LINE DATA')) {
+                parsed = parseIEEEPlainTextFormat(content);
+            } else if (fname.endsWith('.csv')) {
+                parsed = parseCSVConfiguration(content);
+            } else {
+                parsed = JSON.parse(content);
+            }
+
+            const root = parsed.data || parsed.system || parsed;
+            return {
+                baseMva: root.baseMva ?? root.baseMVA ?? root.base_mva,
+                maxIter: root.maxIter ?? root.max_iter ?? root.maxIterations,
+                tolerance: root.tolerance ?? root.tol,
+                buses: root.buses || root.bus_data || root.bus || [],
+                lines: root.lines || root.branches || root.line_data || root.branch || []
             };
-            reader.readAsText(file);
+        }
+
+        function readFileAsText(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => resolve({ name: file.name, content: e.target.result });
+                reader.onerror = () => reject(new Error(`Failed to read ${file.name}`));
+                reader.readAsText(file);
+            });
+        }
+
+        async function handleFileUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            try {
+                const fileContents = await Promise.all(files.map(readFileAsText));
+
+                fileContents.forEach(({ name, content }) => {
+                    const extracted = parseSingleFileContent(name, content);
+
+                    if (extracted.baseMva !== undefined) {
+                        mergedSystemState.baseMva = extracted.baseMva;
+                        document.getElementById("baseMva").value = extracted.baseMva;
+                    }
+                    if (extracted.maxIter !== undefined) document.getElementById("maxIter").value = extracted.maxIter;
+                    if (extracted.tolerance !== undefined) document.getElementById("tolerance").value = extracted.tolerance;
+
+                    // Merge Buses by Bus ID (preserving richer fields like separate Pg/Pl if one file has them)
+                    extracted.buses.forEach(b => {
+                        const bId = parseInt(b.id ?? b.bus_id);
+                        if (isNaN(bId)) return;
+                        const existing = mergedSystemState.busMap.get(bId) || {};
+                        const incomingPg = b.pg ?? b.p_gen ?? b.gen_p;
+                        const incomingPl = b.pl ?? b.p_load ?? b.load_p;
+
+                        mergedSystemState.busMap.set(bId, {
+                            id: bId,
+                            type: normalizeBusType(b.type ?? b.bus_type ?? existing.type),
+                            v: b.v ?? b.voltage ?? b.v_mag ?? existing.v ?? 1.0,
+                            ang: b.ang ?? b.angle ?? b.angle_deg ?? b.v_ang ?? existing.ang ?? 0.0,
+                            vmin: b.v_min ?? b.vmin ?? existing.vmin ?? 0.94,
+                            vmax: b.v_max ?? b.vmax ?? existing.vmax ?? 1.06,
+                            pg: (incomingPg !== undefined && incomingPg !== 0) ? incomingPg : (existing.pg ?? incomingPg ?? 0),
+                            qg: (b.qg !== undefined && b.qg !== 0) ? b.qg : (existing.qg ?? b.qg ?? 0),
+                            pl: (incomingPl !== undefined && incomingPl !== 0) ? incomingPl : (existing.pl ?? incomingPl ?? 0),
+                            ql: (b.ql !== undefined && b.ql !== 0) ? b.ql : (existing.ql ?? b.ql ?? 0)
+                        });
+                    });
+
+                    // Merge & deduplicate lines by undirected (minBus, maxBus) pair
+                    const seenInThisFile = new Set();
+                    extracted.lines.forEach(l => {
+                        const rawFrom = parseInt(l.from ?? l.from_bus);
+                        const rawTo = parseInt(l.to ?? l.to_bus);
+                        if (isNaN(rawFrom) || isNaN(rawTo) || rawFrom === rawTo) return;
+
+                        const u = Math.min(rawFrom, rawTo);
+                        const v = Math.max(rawFrom, rawTo);
+                        const key = `${u}-${v}`;
+
+                        const rNew = parseFloat(l.r ?? l.R ?? 0.01);
+                        const xNew = parseFloat(l.x ?? l.X ?? 0.05);
+                        const bNew = parseFloat(l.b ?? l.B ?? l.b_half ?? 0);
+                        const rateNew = parseFloat(l.rate_a ?? l.rateA ?? l.rating ?? l.rating_mva ?? 250);
+
+                        const existing = mergedSystemState.lineMap.get(key);
+
+                        if (!existing) {
+                            mergedSystemState.lineMap.set(key, {
+                                from: rawFrom,
+                                to: rawTo,
+                                r: rNew,
+                                x: xNew,
+                                b: bNew,
+                                rate_a: rateNew
+                            });
+                            seenInThisFile.add(key);
+                        } else if (seenInThisFile.has(key)) {
+                            // Parallel double-circuit within the SAME file: combine into equivalent single branch Z_eq = (Z1*Z2)/(Z1+Z2)
+                            const r1 = existing.r, x1 = existing.x;
+                            const r2 = rNew, x2 = xNew;
+                            const denR = r1 + r2, denX = x1 + x2;
+                            const denMagSq = denR * denR + denX * denX;
+
+                            if (denMagSq > 1e-12) {
+                                const numR = r1 * r2 - x1 * x2;
+                                const numX = r1 * x2 + x1 * r2;
+                                existing.r = Number(((numR * denR + numX * denX) / denMagSq).toFixed(6));
+                                existing.x = Number(((numX * denR - numR * denX) / denMagSq).toFixed(6));
+                            }
+                            existing.b = Number(((existing.b || 0) + bNew).toFixed(6));
+                            existing.rate_a = Number(((existing.rate_a || 250) + rateNew).toFixed(2));
+                        } else {
+                            // Same branch appearing in a SECOND/THIRD uploaded file: enrich missing B or MVA rating without duplicating
+                            if ((!existing.b || existing.b === 0) && bNew !== 0) existing.b = bNew;
+                            if ((!existing.rate_a || existing.rate_a === 250) && rateNew !== 250) existing.rate_a = rateNew;
+                            seenInThisFile.add(key);
+                        }
+                    });
+
+                    if (!mergedSystemState.loadedFiles.includes(name)) {
+                        mergedSystemState.loadedFiles.push(name);
+                    }
+                });
+
+                const combinedBuses = Array.from(mergedSystemState.busMap.values()).sort((a, b) => a.id - b.id);
+                const combinedLines = Array.from(mergedSystemState.lineMap.values());
+
+                if (combinedBuses.length === 0) {
+                    throw new Error("No valid bus records found across the uploaded files.");
+                }
+
+                mergedSystemState.hasImported = true;
+                populateBusTable(combinedBuses);
+                populateLineTable(combinedLines);
+
+                lastCalculationData = null;
+                clearErrors();
+                document.getElementById("dashStatus").innerText = "Merged & Ready";
+                document.getElementById("dashLosses").innerText = "0.00 MW / 0.00 MVAR";
+
+                const banner = document.getElementById("mergeStatusBanner");
+                banner.style.display = "block";
+                banner.innerHTML = `✅ <strong>Merged Dataset Active (${mergedSystemState.loadedFiles.length} file(s)):</strong> ${mergedSystemState.loadedFiles.join(", ")} &rarr; <strong>${combinedBuses.length} Buses</strong> & <strong>${combinedLines.length} Lines</strong> ready for solver.`;
+
+                syncKPIS();
+                renderNetworkDiagram();
+            } catch (err) {
+                alert("Failed to import/merge file(s): " + err.message);
+            } finally {
+                event.target.value = "";
+            }
+        }
+
+        function resetImportedDataset() {
+            mergedSystemState = {
+                hasImported: false,
+                loadedFiles: [],
+                baseMva: 100,
+                busMap: new Map(),
+                lineMap: new Map()
+            };
+            document.getElementById("mergeStatusBanner").style.display = "none";
+            location.reload();
         }
 
         function populateBusTable(buses) {
             const tbody = document.querySelector("#busTable tbody");
             tbody.innerHTML = "";
+            const fragment = document.createDocumentFragment();
+
             buses.forEach((b, idx) => {
-                const row = tbody.insertRow();
+                const busId = b.id ?? b.bus_id ?? (idx + 1);
+                const busType = normalizeBusType(b.type ?? b.bus_type);
+                const vVal = b.v ?? b.voltage ?? b.v_mag ?? 1.0;
+                const angVal = b.ang ?? b.angle ?? b.angle_deg ?? b.v_ang ?? 0.0;
+                const vMinVal = b.v_min ?? b.vmin ?? 0.94;
+                const vMaxVal = b.v_max ?? b.vmax ?? 1.06;
+                const pgVal = b.pg ?? b.p_gen ?? b.gen_p ?? 0;
+                const qgVal = b.qg ?? b.q_gen ?? b.gen_q ?? 0;
+                const plVal = b.pl ?? b.p_load ?? b.load_p ?? 0;
+                const qlVal = b.ql ?? b.q_load ?? b.load_q ?? 0;
+
+                const row = document.createElement("tr");
                 row.innerHTML = `
                     <td class="sno-cell">${idx + 1}</td>
-                    <td><input type="number" class="b-id" value="${b.id || idx + 1}"></td>
+                    <td><input type="number" class="b-id" value="${busId}"></td>
                     <td><select class="b-type">
-                        <option value="slack" ${b.type === 'slack' ? 'selected' : ''}>Slack Bus</option>
-                        <option value="pv" ${b.type === 'pv' ? 'selected' : ''}>PV Bus</option>
-                        <option value="pq" ${b.type === 'pq' || !b.type ? 'selected' : ''}>PQ Bus</option>
+                        <option value="slack" ${busType === 'slack' ? 'selected' : ''}>Slack Bus</option>
+                        <option value="pv" ${busType === 'pv' ? 'selected' : ''}>PV Bus</option>
+                        <option value="pq" ${busType === 'pq' ? 'selected' : ''}>PQ Bus</option>
                     </select></td>
-                    <td><input type="number" step="0.01" value="${b.v !== undefined ? b.v : 1.0}" class="b-v"></td>
-                    <td><input type="number" step="0.1" value="${b.ang !== undefined ? b.ang : 0.0}" class="b-ang"></td>
-                    <td><input type="number" step="0.01" value="${b.v_min !== undefined ? b.v_min : 0.94}" class="b-vmin"></td>
-                    <td><input type="number" step="0.01" value="${b.v_max !== undefined ? b.v_max : 1.06}" class="b-vmax"></td>
-                    <td><input type="number" step="0.1" value="${b.pg || 0}" class="b-pg"></td>
-                    <td><input type="number" step="0.1" value="${b.qg || 0}" class="b-qg"></td>
-                    <td><input type="number" step="0.1" value="${b.pl || 0}" class="b-pl" onchange="syncKPIS()"></td>
-                    <td><input type="number" step="0.1" value="${b.ql || 0}" class="b-ql"></td>
+                    <td><input type="number" step="0.01" value="${vVal}" class="b-v"></td>
+                    <td><input type="number" step="0.1" value="${angVal}" class="b-ang"></td>
+                    <td><input type="number" step="0.01" value="${vMinVal}" class="b-vmin"></td>
+                    <td><input type="number" step="0.01" value="${vMaxVal}" class="b-vmax"></td>
+                    <td><input type="number" step="0.1" value="${pgVal}" class="b-pg"></td>
+                    <td><input type="number" step="0.1" value="${qgVal}" class="b-qg"></td>
+                    <td><input type="number" step="0.1" value="${plVal}" class="b-pl" onchange="syncKPIS()"></td>
+                    <td><input type="number" step="0.1" value="${qlVal}" class="b-ql"></td>
                     <td><button class="btn-delete" onclick="deleteRow(this)">✕</button></td>
                 `;
+                fragment.appendChild(row);
             });
+
+            tbody.appendChild(fragment);
         }
 
         function populateLineTable(lines) {
             const tbody = document.querySelector("#lineTable tbody");
             tbody.innerHTML = "";
+            const fragment = document.createDocumentFragment();
+
             lines.forEach((l, idx) => {
-                const row = tbody.insertRow();
+                const fromBus = l.from ?? l.from_bus ?? 1;
+                const toBus = l.to ?? l.to_bus ?? 2;
+                const rVal = l.r ?? l.R ?? 0.01;
+                const xVal = l.x ?? l.X ?? 0.05;
+                const bVal = l.b ?? l.B ?? l.b_half ?? 0.00;
+                const rateVal = l.rate_a ?? l.rateA ?? l.rating ?? l.rating_mva ?? 250;
+
+                const row = document.createElement("tr");
                 row.innerHTML = `
                     <td class="sno-cell">${idx + 1}</td>
-                    <td><input type="number" class="l-from" value="${l.from}"></td>
-                    <td><input type="number" class="l-to" value="${l.to}"></td>
-                    <td><input type="number" step="0.001" value="${l.r || 0.01}" class="l-r"></td>
-                    <td><input type="number" step="0.001" value="${l.x || 0.05}" class="l-x"></td>
-                    <td><input type="number" step="0.001" value="${l.b || 0.00}" class="l-b"></td>
-                    <td><input type="number" step="1" value="${l.rate_a || 50}" class="l-ratea"></td>
+                    <td><input type="number" class="l-from" value="${fromBus}"></td>
+                    <td><input type="number" class="l-to" value="${toBus}"></td>
+                    <td><input type="number" step="0.001" value="${rVal}" class="l-r"></td>
+                    <td><input type="number" step="0.001" value="${xVal}" class="l-x"></td>
+                    <td><input type="number" step="0.001" value="${bVal}" class="l-b"></td>
+                    <td><input type="number" step="1" value="${rateVal}" class="l-ratea"></td>
                     <td><button class="btn-delete" onclick="deleteRow(this)">✕</button></td>
                 `;
+                fragment.appendChild(row);
             });
+
+            tbody.appendChild(fragment);
         }
 
         function exportReportToPDF() {
             const reportContainer = document.getElementById('pdfExportContainer');
-            if (!reportContainer) {
-                alert("Report container not found.");
-                return;
-            }
+            if (!reportContainer) return;
 
-            // Create a temporary print frame
             const printWindow = window.open('', '_blank', 'width=900,height=800');
-
-            // Copy all active page stylesheets so PDF styles match the site
             let styleSheetsHTML = '';
             Array.from(document.styleSheets).forEach(styleSheet => {
                 try {
@@ -1385,17 +1544,12 @@
                         styleSheetsHTML += `<link rel="stylesheet" href="${styleSheet.href}">`;
                     } else if (styleSheet.cssRules) {
                         let cssText = '';
-                        Array.from(styleSheet.cssRules).forEach(rule => {
-                            cssText += rule.cssText;
-                        });
+                        Array.from(styleSheet.cssRules).forEach(rule => { cssText += rule.cssText; });
                         styleSheetsHTML += `<style>${cssText}</style>`;
                     }
-                } catch (e) {
-                    // Ignore cross-origin stylesheet errors if present
-                }
+                } catch (e) { }
             });
 
-            // Convert active Chart.js canvas elements to high-res static images
             const clone = reportContainer.cloneNode(true);
             const originalCanvases = reportContainer.querySelectorAll('canvas');
             const clonedCanvases = clone.querySelectorAll('canvas');
@@ -1406,13 +1560,9 @@
                 img.style.width = '100%';
                 img.style.height = 'auto';
                 img.style.maxHeight = '280px';
-
-                if (clonedCanvases[index]) {
-                    clonedCanvases[index].parentNode.replaceChild(img, clonedCanvases[index]);
-                }
+                if (clonedCanvases[index]) clonedCanvases[index].parentNode.replaceChild(img, clonedCanvases[index]);
             });
 
-            // Write full document into the printable window
             printWindow.document.write(`
         <!DOCTYPE html>
         <html>
@@ -1420,61 +1570,20 @@
             <title>Powerflow Analysis Report</title>
             ${styleSheetsHTML}
             <style>
-                @page {
-                    size: A4 portrait;
-                    margin: 15mm;
-                }
-                body {
-                    background: #ffffff !important;
-                    color: #000000 !important;
-                    font-family: inherit;
-                    margin: 0;
-                    padding: 0;
-                    width: 100% !important;
-                }
-                .pdf-print-wrapper {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                    margin: 0 auto;
-                }
-                .card, .report-card {
-                    break-inside: avoid;
-                    page-break-inside: avoid;
-                    margin-bottom: 20px !important;
-                    border: 1px solid #cbd5e1 !important;
-                    box-shadow: none !important;
-                }
-                table {
-                    width: 100% !important;
-                    table-layout: fixed !important;
-                    font-size: 11px !important;
-                    border-collapse: collapse !important;
-                }
-                th, td {
-                    word-wrap: break-word !important;
-                    padding: 6px 4px !important;
-                }
-                .charts-grid, .diag-grid {
-                    display: block !important;
-                }
+                @page { size: A4 portrait; margin: 15mm; }
+                body { background: #ffffff !important; color: #000000 !important; font-family: inherit; margin: 0; padding: 0; width: 100% !important; }
+                .card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 20px !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+                table { width: 100% !important; table-layout: fixed !important; font-size: 11px !important; border-collapse: collapse !important; }
+                th, td { word-wrap: break-word !important; padding: 6px 4px !important; }
+                .charts-grid, .diag-grid { display: block !important; }
             </style>
         </head>
-        <body>
-            <div class="pdf-print-wrapper">
-                ${clone.innerHTML}
-            </div>
-        </body>
+        <body><div>${clone.innerHTML}</div></body>
         </html>
     `);
-
             printWindow.document.close();
             printWindow.focus();
-
-            // Trigger PDF print save after images/fonts finish loading
-            setTimeout(() => {
-                printWindow.print();
-                printWindow.close();
-            }, 600);
+            setTimeout(() => { printWindow.print(); printWindow.close(); }, 600);
         }
 
         function addBusRow() {
@@ -1522,6 +1631,50 @@
             }
             row.remove();
             syncKPIS();
+        }
+        function removeDuplicateLines() {
+            const tbody = document.querySelector("#lineTable tbody");
+            const seen = new Map();
+            let removedCount = 0;
+
+            Array.from(tbody.querySelectorAll("tr")).forEach(row => {
+                const f = parseInt(row.querySelector(".l-from").value);
+                const t = parseInt(row.querySelector(".l-to").value);
+                const key = `${Math.min(f, t)}-${Math.max(f, t)}`;
+
+                if (seen.has(key)) {
+                    const firstRow = seen.get(key);
+                    const r1 = parseFloat(firstRow.querySelector(".l-r").value) || 0;
+                    const x1 = parseFloat(firstRow.querySelector(".l-x").value) || 0;
+                    const b1 = parseFloat(firstRow.querySelector(".l-b").value) || 0;
+                    const rate1 = parseFloat(firstRow.querySelector(".l-ratea").value) || 250;
+
+                    const r2 = parseFloat(row.querySelector(".l-r").value) || 0;
+                    const x2 = parseFloat(row.querySelector(".l-x").value) || 0;
+                    const b2 = parseFloat(row.querySelector(".l-b").value) || 0;
+                    const rate2 = parseFloat(row.querySelector(".l-ratea").value) || 250;
+
+                    const denR = r1 + r2, denX = x1 + x2;
+                    const denMagSq = denR * denR + denX * denX;
+                    if (denMagSq > 1e-12) {
+                        const numR = r1 * r2 - x1 * x2;
+                        const numX = r1 * x2 + x1 * r2;
+                        firstRow.querySelector(".l-r").value = ((numR * denR + numX * denX) / denMagSq).toFixed(6);
+                        firstRow.querySelector(".l-x").value = ((numX * denR - numR * denX) / denMagSq).toFixed(6);
+                    }
+                    firstRow.querySelector(".l-b").value = (b1 + b2).toFixed(6);
+                    firstRow.querySelector(".l-ratea").value = (rate1 + rate2).toFixed(2);
+
+                    row.remove();
+                    removedCount++;
+                } else {
+                    seen.set(key, row);
+                }
+            });
+
+            syncKPIS();
+            renderNetworkDiagram();
+            alert(`Merged and removed ${removedCount} duplicate parallel line(s).`);
         }
 
         function clearErrors() {
@@ -1580,26 +1733,13 @@
             const container = document.getElementById('networkContainer');
             const data = { nodes: new vis.DataSet(nodes), edges: new vis.DataSet(edges) };
             const options = {
-
                 responsive: true,
-
-                physics: {
-                    solver: 'forceAtlas2Based'
-                },
-
-                interaction: {
-                    hover: true,
-                    navigationButtons: true,
-                    zoomView: true
-                },
-
-                layout: {
-                    improvedLayout: true
-                }
-
+                physics: { solver: 'forceAtlas2Based', stabilization: { iterations: 100 } },
+                interaction: { hover: true, navigationButtons: true, zoomView: true },
+                layout: { improvedLayout: false }
             };
 
-
+            if (networkInstance) networkInstance.destroy();
             networkInstance = new vis.Network(container, data, options);
             networkInstance.on("click", params => {
                 if (params.nodes.length > 0) inspectBusNode(params.nodes[0]);
@@ -1666,14 +1806,31 @@
 
         function runCalculation() {
             clearErrors();
+            const btn = document.getElementById("btnRunLoadFlow");
+            const originalText = btn ? btn.innerText : "⚡ Run Load Flow Analysis";
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = "⏳ Solving Load Flow...";
+            }
+
             fetch(`${API_BASE_URL}/calculate`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(getPayload())
             })
                 .then(async res => {
-                    const data = await res.json();
-                    if (!res.ok) { displayErrors(data.errors || ["Execution Error"]); return; }
+                    const rawText = await res.text();
+                    let data;
+                    try {
+                        data = JSON.parse(rawText);
+                    } catch (parseErr) {
+                        throw new Error(`Server returned non-JSON response (HTTP ${res.status}). Check your Flask terminal for Python traceback.`);
+                    }
+
+                    if (!res.ok) {
+                        displayErrors(data.errors || [`HTTP ${res.status}: Execution Error`]);
+                        return;
+                    }
 
                     lastCalculationData = data;
                     document.getElementById("dashStatus").innerText = `${data.status} (${data.iterations} iter)`;
@@ -1724,8 +1881,13 @@
                         <div class="tooltip-text">${lineTooltip}<br><br><i>Click to view in Detailed Analytics.</i></div>
                     </div>`;
 
-                    document.getElementById("shPLoss").innerText = `${data.total_p_loss} MW`;
-                    document.getElementById("shQLoss").innerText = `${data.total_q_loss} MVAR`;
+                    const baseMva = parseFloat(document.getElementById("baseMva").value);
+
+                    document.getElementById("shPLoss").innerHTML =
+                        `${data.total_p_loss} MW / ${(data.total_p_loss / baseMva).toFixed(6)} p.u.`;
+
+                    document.getElementById("shQLoss").innerHTML =
+                        `${data.total_q_loss} MVAR / ${(data.total_q_loss / baseMva).toFixed(6)} p.u.`;
                     document.getElementById("shMinV").innerText = `${data.min_voltage} p.u.`;
                     document.getElementById("shMaxV").innerText = `${data.max_voltage} p.u.`;
                     document.getElementById("shIter").innerText = data.iterations;
@@ -1762,6 +1924,18 @@
 
                     renderCharts(data);
                     switchView('reportsView', document.querySelectorAll('.nav-item')[6]);
+                })
+                .catch(err => {
+                    displayErrors([
+                        `Request failed: ${err.message}`,
+                        "Ensure your Python Flask server is running on http://127.0.0.1:5000 (run 'python app.py' in terminal)."
+                    ]);
+                })
+                .finally(() => {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerText = originalText;
+                    }
                 });
         }
 
